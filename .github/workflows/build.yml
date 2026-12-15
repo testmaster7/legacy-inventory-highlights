@@ -1,23 +1,24 @@
-name: Build mod
+name: Build and launch Fabric
 on: [push, workflow_dispatch]
-
 permissions:
   contents: read
-
 jobs:
-  build:
+  client:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '21'
-          cache: gradle
-      - name: Build the Fabric mod
-        run: bash ./gradlew --no-daemon build
-      - uses: actions/upload-artifact@v4
+          java-version: '25'
+      - run: python3 build.py
+      - run: sudo apt-get update -qq && sudo apt-get install -y xvfb mesa-vulkan-drivers imagemagick
+      - run: xvfb-run -a -s '-screen 0 1280x800x24' bash tests26/launch.sh
+      - uses: actions/upload-artifact@v6
+        if: always()
         with:
-          name: legacy-inventory-highlights-1.21.11
-          path: build/libs/legacy-inventory-highlights-*.jar
-          if-no-files-found: error
+          name: fabric-26.3
+          path: |
+            build/legacy-inventory-highlights-1.0.0+26.3.jar
+            build/game/*.png

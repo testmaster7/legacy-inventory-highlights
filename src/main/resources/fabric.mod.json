@@ -1,18 +1,25 @@
 {
   "schemaVersion": 1,
   "id": "legacy_inventory_highlights",
-  "version": "${version}",
+  "version": "1.0.0+26.3",
   "name": "Legacy Inventory Highlights",
-  "description": "Choose separate inventory slot colors for your axes and shields.",
+  "description": "Choose separate inventory slot colors for your axes and shields. • https://discord.gg/1989xcpvp",
   "environment": "client",
   "entrypoints": {
-    "client": ["dev.legacy.inventoryhighlights.InventoryHighlights"]
+    "client": [
+      "dev.legacy.inventoryhighlights.InventoryHighlights"
+    ]
   },
-  "mixins": ["legacy_inventory_highlights.mixins.json"],
+  "mixins": [
+    "legacy_inventory_highlights.mixins.json"
+  ],
   "depends": {
-    "fabricloader": ">=0.18.4",
-    "minecraft": "1.21.11",
-    "java": ">=21",
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
     "fabric-api": "*"
-  }
+  },
+  "authors": [
+    "testmaster7"
+  ]
 }
