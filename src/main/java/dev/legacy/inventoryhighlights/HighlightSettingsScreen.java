@@ -107,7 +107,7 @@ final class HighlightSettingsScreen extends Screen {
         int x = left + 15;
         context.fill(x, y, x + 16, y + 16, 0xFF888888);
         InventoryHighlights.drawHighlight(context, x, y, rgb);
-        context.item(icon, x, y);
+        if (minecraft.level != null) context.item(icon, x, y);
     }
 
     @Override

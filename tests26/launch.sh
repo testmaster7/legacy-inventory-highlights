@@ -26,7 +26,7 @@ with concurrent.futures.ThreadPoolExecutor(6) as pool:
 PY
 SDL_VIDEO_DRIVER=x11 ALSOFT_DRIVERS=null java -Xmx2G -cp '../lib/*:../loader/*' net.fabricmc.loader.impl.launch.knot.KnotClient --gameDir . --assetsDir assets --assetIndex 34 --version 26.3 --accessToken dummy --username Tester --width 1200 --height 720 >client.log 2>&1 &
 pid=$!
-trap 'tail -100 client.log; kill "$pid" || true' EXIT
+trap 'tail -450 client.log; kill "$pid" || true' EXIT
 for i in {1..125}; do
     kill -0 "$pid"
     if grep -q LEGACY_CHECK_OK client.log; then break; fi
