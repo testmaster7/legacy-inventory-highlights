@@ -27,8 +27,8 @@ final class HighlightSettingsScreen extends Screen {
     private final int originalShield = colors.shield;
     private final float[] axeHsv = toHsv(originalAxe);
     private final float[] shieldHsv = toHsv(originalShield);
-    private final ItemStack axeIcon = new ItemStack(Items.IRON_AXE);
-    private final ItemStack shieldIcon = new ItemStack(Items.SHIELD);
+    private ItemStack axeIcon;
+    private ItemStack shieldIcon;
     private boolean editingAxe = true;
     private Button axeButton, shieldButton;
     private Drag drag = Drag.NONE;
@@ -41,6 +41,11 @@ final class HighlightSettingsScreen extends Screen {
 
     @Override
     protected void init() {
+        // 26.3 binds item components only after the world registries are available.
+        if (minecraft.level != null) {
+            axeIcon = new ItemStack(Items.IRON_AXE);
+            shieldIcon = new ItemStack(Items.SHIELD);
+        }
         radius = Math.clamp(Math.min((height - 88) / 2, (width - 156) / 2), 24, 46);
         int bodyHeight = Math.max(78, radius * 2);
         panelWidth = 144 + radius * 2;
@@ -107,7 +112,7 @@ final class HighlightSettingsScreen extends Screen {
         int x = left + 15;
         context.fill(x, y, x + 16, y + 16, 0xFF888888);
         InventoryHighlights.drawHighlight(context, x, y, rgb);
-        if (minecraft.level != null) context.item(icon, x, y);
+        if (minecraft.level != null && icon != null) context.item(icon, x, y);
     }
 
     @Override
